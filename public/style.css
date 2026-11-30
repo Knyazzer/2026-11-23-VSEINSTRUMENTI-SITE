@@ -141,13 +141,6 @@ h1 {
   text-wrap: balance;
 }
 
-.poster__note {
-  margin: clamp(1rem, 2.2svh, 1.7rem) 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  line-height: 1.5;
-}
-
 @media (min-width: 62rem) {
   .poster {
     padding-block: clamp(1.25rem, 4svh, 3.5rem);
