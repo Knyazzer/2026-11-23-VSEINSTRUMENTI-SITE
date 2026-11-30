@@ -1,0 +1,221 @@
+:root {
+  color-scheme: dark;
+  --background: #09070c;
+  --foreground: #fff;
+  --muted: #d3cedb;
+  --violet: #c1a6ff;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse at 92% 18%, #1b102d 0%, transparent 45%),
+    radial-gradient(ellipse at 7% 94%, #22120f 0%, transparent 45%),
+    var(--background);
+}
+
+.poster {
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+  gap: clamp(0.9rem, 3svh, 2.25rem);
+  inline-size: min(100%, 100rem);
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  margin-inline: auto;
+  padding-block: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-bottom));
+  padding-inline: max(clamp(1.125rem, 5vw, 5rem), env(safe-area-inset-left))
+                  max(clamp(1.125rem, 5vw, 5rem), env(safe-area-inset-right));
+  text-align: center;
+}
+
+.poster__scene {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  min-inline-size: 0;
+  pointer-events: none;
+}
+
+.poster__object {
+  display: block;
+  grid-row: 1;
+  block-size: auto;
+  max-inline-size: 100%;
+}
+
+.poster__object--rings {
+  grid-column: 1 / 6;
+  align-self: start;
+  inline-size: min(100%, 22svh, 13rem);
+  aspect-ratio: 1;
+  transform: rotate(-8deg);
+}
+
+.poster__object--orb {
+  grid-column: 6 / 8;
+  align-self: start;
+  justify-self: center;
+  inline-size: min(100%, 5.5svh, 3.75rem);
+  margin-block-start: 1.15rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.poster__object--violet {
+  grid-column: 9 / -1;
+  align-self: end;
+  justify-self: end;
+  inline-size: min(100%, 15svh, 10.5rem);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 1.8rem #6439ad60);
+  transform: rotate(12deg);
+}
+
+.poster__object--amber {
+  grid-column: 1 / 6;
+  align-self: end;
+  inline-size: min(100%, 23svh, 14rem);
+  aspect-ratio: 2491 / 2227;
+  transform: rotate(-10deg);
+}
+
+.poster__object--blur {
+  grid-column: 6 / 8;
+  align-self: end;
+  justify-self: center;
+  inline-size: min(100%, 6.2svh, 4.25rem);
+  aspect-ratio: 480 / 482;
+  border-radius: 34%;
+  transform: rotate(14deg);
+}
+
+.poster__object--crystal {
+  grid-column: 8 / -1;
+  align-self: start;
+  justify-self: end;
+  inline-size: min(100%, 20svh, 12.5rem);
+  aspect-ratio: 1;
+  transform: rotate(9deg);
+}
+
+.poster__copy {
+  justify-self: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.poster__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 clamp(0.95rem, 2.5svh, 2.25rem);
+  color: var(--muted);
+  font-size: clamp(0.75rem, 1.15vw, 0.875rem);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.poster__status::before {
+  flex: 0 0 0.5rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 0.9rem #a785fa8c;
+  content: "";
+}
+
+h1 {
+  max-inline-size: 15ch;
+  margin: 0 auto;
+  font-size: clamp(2rem, 10.5vw, 4.75rem);
+  font-weight: 750;
+  letter-spacing: -0.048em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.poster__note {
+  margin: clamp(1rem, 2.2svh, 1.7rem) 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+}
+
+@media (min-width: 62rem) {
+  .poster {
+    padding-block: clamp(1.25rem, 4svh, 3.5rem);
+  }
+
+  .poster__object--rings {
+    grid-column: 1 / 4;
+    justify-self: center;
+    inline-size: min(100%, 26svh, 19rem);
+  }
+
+  .poster__object--orb {
+    grid-column: 5 / 7;
+  }
+
+  .poster__object--violet {
+    grid-column: 10 / -1;
+    justify-self: center;
+    inline-size: min(100%, 22svh, 15rem);
+  }
+
+  .poster__object--amber {
+    grid-column: 2 / 5;
+    inline-size: min(100%, 25svh, 19rem);
+  }
+
+  .poster__object--blur {
+    grid-column: 7 / 9;
+  }
+
+  .poster__object--crystal {
+    grid-column: 10 / -1;
+    justify-self: center;
+    inline-size: min(100%, 25svh, 17rem);
+  }
+
+  h1 {
+    font-size: clamp(4rem, min(6.6vw, 11svh), 6.5rem);
+  }
+}
+
+@media (max-height: 35rem) and (min-aspect-ratio: 3/2) {
+  .poster {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+  }
+
+  .poster__scene {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .poster__object {
+    max-inline-size: min(100%, 24svh);
+  }
+
+  .poster__object--orb {
+    margin-block-start: 0;
+    align-self: end;
+  }
+
+  .poster__object--blur {
+    align-self: start;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, min(6vw, 13svh), 3.75rem);
+  }
+}
