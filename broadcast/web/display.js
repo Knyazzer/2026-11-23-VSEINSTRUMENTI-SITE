@@ -274,11 +274,44 @@ function digits() {
   };
 }
 
+function playCaptionDemo(update) {
+  const phrases = [
+    "ТЕСТ · Добрый вечер, коллеги! Сегодня вспоминаем самые яркие моменты года и знакомимся с героями нашего эфира.",
+    "ТЕСТ · В студии ВИ.FM уже готовы истории команд, которые весь год помогали друг другу и радовали клиентов.",
+    "ТЕСТ · Через несколько минут мы объявим имена номинантов. Спасибо всем, кто присоединился к новогоднему эфиру!",
+  ].map(phrase => phrase.split(" "));
+  let phraseIndex = 0;
+  let wordCount = 0;
+  const caption = { visible: true, text: "", partial: "", sequence: 0 };
+
+  function advance() {
+    const words = phrases[phraseIndex];
+    wordCount = Math.min(wordCount + 4, words.length);
+    if (wordCount < words.length) {
+      caption.partial = words.slice(0, wordCount).join(" ");
+    } else {
+      caption.text = words.join(" ");
+      caption.partial = "";
+      caption.sequence += 1;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      wordCount = 0;
+    }
+    update({ caption });
+  }
+
+  document.title = "ВИ.FM — Тест бегущей строки";
+  advance();
+  setInterval(advance, 700);
+}
+
 const views = { captions, nominees, digits };
 const name = location.pathname.split("/").filter(Boolean).at(-1);
 if (Object.hasOwn(views, name)) {
   const update = views[name]();
-  if (new URLSearchParams(location.search).get("preview") === "1") {
+  const options = new URLSearchParams(location.search);
+  if (name === "captions" && options.get("demo") === "1") {
+    playCaptionDemo(update);
+  } else if (options.get("preview") === "1") {
     addEventListener("message", event => {
       if (event.source === parent && event.origin === location.origin && event.data?.type === "vifm-preview") {
         update(event.data.state);
